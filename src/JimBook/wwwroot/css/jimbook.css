@@ -1,20 +1,8 @@
-:root {
-    color-scheme: light dark;
-
-    --page: light-dark(#ffffff, #16181c);
-    --surface: light-dark(#ffffff, #1f2227);
-    --header: light-dark(#f8f8f8, #1f2227);
-    --border: light-dark(#dddddd, #3a3f47);
-    --input-border: light-dark(#8c8c8c, #7b828c);
-    --text: light-dark(#333333, #e6e8eb);
-    --muted: light-dark(#6b6b6b, #9aa1ab);
-    --accent: #327332;
-    --accent-hover: #285c28;
-    --danger-text: light-dark(#a94442, #f0a9a7);
-    --danger-surface: light-dark(#f2dede, #452726);
-    --danger-border: light-dark(#ebccd1, #6b3a39);
-    --focus: light-dark(#2a6fdb, #7fb0ff);
-}
+/*
+ * Reproduces the look JimBook had under Bootstrap 3.3.7 with the Bootswatch
+ * "Simplex" theme, without either. Sizes, colours and breakpoints are that
+ * theme's own values, so think twice before "tidying" an odd-looking number.
+ */
 
 *,
 *::before,
@@ -24,16 +12,36 @@
 
 body {
     margin: 0;
-    background: var(--page);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 1rem;
-    line-height: 1.45;
+    background: #fcfcfc;
+    color: #777777;
+    font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 200;
+    line-height: 1.42857143;
 }
 
 .container {
-    width: min(100% - 2rem, 60rem);
+    display: flow-root;
     margin-inline: auto;
+    padding-inline: 15px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: 750px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        width: 970px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        width: 1170px;
+    }
 }
 
 .visually-hidden {
@@ -45,24 +53,20 @@ body {
     white-space: nowrap;
 }
 
-:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-}
-
 /* Header */
 
 .site-header {
-    margin-bottom: 1.25rem;
-    background: var(--header);
-    border-bottom: 1px solid var(--border);
+    min-height: 40px;
+    margin-bottom: 18px;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
 }
 
 .site-header h1 {
-    margin: 0;
-    padding-block: 0.9rem;
-    font-size: 2.25rem;
-    font-weight: 500;
+    margin: 18px 0 9px;
+    color: #444444;
+    font-size: 33px;
+    font-weight: 300;
     line-height: 1.1;
 }
 
@@ -70,131 +74,148 @@ body {
 
 .post-form {
     display: flex;
-    gap: 0.75rem;
 }
 
 .post-form input {
     flex: 1;
     min-width: 0;
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--input-border);
-    border-radius: 6px;
-    background: var(--surface);
-    color: inherit;
+    height: 53px;
+    padding: 14px 16px;
+    border: 1px solid #dddddd;
+    border-radius: 6px 0 0 6px;
+    background: #ffffff;
+    box-shadow: inset 0 1px 1px rgb(0 0 0 / 7.5%);
+    color: #777777;
     font: inherit;
-    font-size: 1.125rem;
+    font-size: 17px;
+    line-height: 1.3333333;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 .post-form input::placeholder {
-    color: var(--muted);
+    color: #dddddd;
+    opacity: 1;
+}
+
+.post-form input:focus {
+    border-color: #66afe9;
+    outline: 0;
+    box-shadow: inset 0 1px 1px rgb(0 0 0 / 7.5%), 0 0 8px rgb(102 175 233 / 60%);
 }
 
 .post-form button {
-    padding: 0.6rem 1.25rem;
-    border: 1px solid var(--accent-hover);
-    border-radius: 6px;
-    background: var(--accent);
+    height: 53px;
+    /* Overlaps the text box border so the join is one line, not two. */
+    margin-left: -1px;
+    padding: 14px 16px;
+    border: 1px solid #2f6405;
+    border-radius: 0 6px 6px 0;
+    background: #469408 linear-gradient(#4da309, #469408 6%, #3f8507) no-repeat;
     color: #ffffff;
     font: inherit;
-    font-size: 1.125rem;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.3333333;
+    white-space: nowrap;
     cursor: pointer;
 }
 
 .post-form button:hover {
-    background: var(--accent-hover);
+    border-color: #2b5a05;
+}
+
+.post-form button:focus-visible {
+    outline: 2px solid #66afe9;
+    outline-offset: 2px;
 }
 
 .post-form button:disabled {
     opacity: 0.65;
-    cursor: default;
+    cursor: not-allowed;
 }
 
 .error {
-    margin: 0.75rem 0 0;
-    padding: 0.6rem 1rem;
-    border: 1px solid var(--danger-border);
+    margin: 18px 0 0;
+    padding: 15px;
+    border: 1px solid #eed3d7;
     border-radius: 4px;
-    background: var(--danger-surface);
-    color: var(--danger-text);
+    background: #f2dede;
+    color: #b94a48;
 }
 
 /* Posts */
 
 .posts {
-    margin: 1.25rem 0 2rem;
+    /* One line of body text: the original separated the form and the list with an empty row. */
+    margin: 1.42857143em 0 0;
     padding: 0;
     list-style: none;
 }
 
+/* The original cards ran 15px wider than the form on each side; these line up with it. */
 .post {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-    padding: 1rem;
-    border: 1px solid var(--border);
+    align-items: flex-start;
+    margin: 0 0 18px;
+    padding: 15px;
+    border: 1px solid #dddddd;
     border-radius: 4px;
-    background: var(--surface);
+    background: #ffffff;
     box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
 }
 
 .post-text {
-    flex: 1;
+    flex: 0 0 83.33333333%;
     min-width: 0;
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 500;
-    line-height: 1.2;
+    margin: 18px 0 9px;
+    padding-inline: 15px;
+    color: #444444;
+    font-size: 23px;
+    font-weight: 300;
+    line-height: 1.1;
     overflow-wrap: anywhere;
 }
 
 .votes {
-    display: flex;
-    gap: 1rem;
+    display: grid;
+    flex: 0 0 16.66666667%;
+    /* Fixed halves: at mid widths a face is wider than its half and overhangs, as it did originally. */
+    grid-template-columns: 50% 50%;
 }
 
 .vote {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.25rem;
+    min-width: 0;
+    padding: 0 15px;
     border: 0;
-    border-radius: 6px;
     background: none;
     color: inherit;
     font: inherit;
-    font-variant-numeric: tabular-nums;
     cursor: pointer;
 }
 
-.vote img {
+.vote-body {
     display: block;
+    text-align: center;
+}
+
+.vote:focus-visible {
+    outline: 2px solid #66afe9;
+    outline-offset: 2px;
+}
+
+.vote img {
     border-radius: 50%;
-    transition: transform 0.1s ease-out;
+    vertical-align: middle;
 }
 
-.vote:hover img {
-    transform: scale(1.06);
-}
-
-.vote:active img {
-    transform: scale(0.96);
-}
-
-@media (max-width: 34rem) {
+@media (max-width: 767px) {
     .post {
         flex-direction: column;
         align-items: stretch;
     }
 
+    .post-text,
     .votes {
-        justify-content: center;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .vote img {
-        transition: none;
+        flex-basis: auto;
     }
 }

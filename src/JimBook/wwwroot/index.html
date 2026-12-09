@@ -3,8 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light dark">
     <title>JimBook™</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&amp;display=swap">
     <link rel="stylesheet" href="css/jimbook.css">
     <script type="module" src="js/app.js"></script>
 </head>
@@ -32,12 +34,18 @@
             <p class="post-text"></p>
             <div class="votes">
                 <button type="button" class="vote" data-vote="sogood">
-                    <img src="images/so-good.png" width="57" height="59" alt="So good.">
-                    <span class="count"></span>
+                    <span class="vote-body">
+                        <img src="images/so-good.png" width="57" height="59" alt="So good.">
+                        <br>
+                        <span class="count"></span>
+                    </span>
                 </button>
                 <button type="button" class="vote" data-vote="notsogood">
-                    <img src="images/not-so-good.png" width="57" height="59" alt="Not so good.">
-                    <span class="count"></span>
+                    <span class="vote-body">
+                        <img src="images/not-so-good.png" width="57" height="59" alt="Not so good.">
+                        <br>
+                        <span class="count"></span>
+                    </span>
                 </button>
             </div>
         </li>
