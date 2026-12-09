@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>JimBook™</title>
+    <link rel="stylesheet" href="css/jimbook.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>JimBook™</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <form id="post-form" class="post-form" autocomplete="off">
+            <label for="post-text" class="visually-hidden">Write a post</label>
+            <input type="text" id="post-text" name="text" maxlength="500" placeholder="Write a post...">
+            <button type="submit">Post</button>
+        </form>
+
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <ul id="posts" class="posts"></ul>
+    </main>
+
+    <template id="post-template">
+        <li class="post">
+            <p class="post-text"></p>
+            <div class="votes">
+                <button type="button" class="vote" data-vote="sogood">
+                    <img src="images/so-good.png" width="57" height="59" alt="So good.">
+                    <span class="count"></span>
+                </button>
+                <button type="button" class="vote" data-vote="notsogood">
+                    <img src="images/not-so-good.png" width="57" height="59" alt="Not so good.">
+                    <span class="count"></span>
+                </button>
+            </div>
+        </li>
+    </template>
+</body>
+</html>

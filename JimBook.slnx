@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JimBook/JimBook.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JimBook.Tests/JimBook.Tests.csproj" />
+  </Folder>
+</Solution>
